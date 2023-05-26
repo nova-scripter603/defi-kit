@@ -20,6 +20,7 @@ export const registerDeposit = (
     method: "get",
     path: `/${chainPrefix}:{mod}/{role}/allow/${protocol}/deposit`,
     summary: `Allow managing deposits to the \`target\` ${protocol} pool`,
+    tags: [protocol],
     request: {
       params: docParams,
       query: querySchema,
