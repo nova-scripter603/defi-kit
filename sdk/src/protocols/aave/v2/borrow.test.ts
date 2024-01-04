@@ -131,13 +131,12 @@ describe("aave_v2", () => {
         )
       ).toBeAllowed()
 
-      const anotherAddress = member._address
       await expect(
         testKit.eth.aaveV2.wrappedTokenGatewayV2.repayETH(
           contracts.mainnet.aaveV2.aaveLendingPoolV2,
           parseEther("1"),
           2,
-          anotherAddress,
+          member._address,
           { value: parseEther("1") }
         )
       ).toBeForbidden(Status.ParameterNotAllowed)
@@ -164,14 +163,13 @@ describe("aave_v2", () => {
         )
       ).toBeAllowed()
 
-      const anotherAddress = member._address
       await expect(
         testKit.eth.aaveV2.aaveLendingPoolV2.borrow(
           contracts.mainnet.usdc,
           parseUnits("10000", 6),
           2,
           0,
-          anotherAddress
+          member._address
         )
       ).toBeForbidden(Status.ParameterNotAllowed)
     })
@@ -199,13 +197,12 @@ describe("aave_v2", () => {
         )
       ).toBeAllowed()
 
-      const anotherAddress = member._address
       await expect(
         testKit.eth.aaveV2.aaveLendingPoolV2.repay(
           contracts.mainnet.usdc,
           parseUnits("10000", 6),
           2,
-          anotherAddress
+          member._address
         )
       ).toBeForbidden(Status.ParameterNotAllowed)
     })
